@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 🎄</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffe4f0, #ffffff);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: "Comic Sans MS", cursive;
+  overflow: hidden;
+  text-align: center;
+}
+
+h1 {
+  color: #ff5fa2;
+  font-size: 2.3em;
+  animation: pop 1.5s infinite alternate;
+}
+
+@keyframes pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.name {
+  font-size: 1.4em;
+  color: #ff7ab8;
+  margin-bottom: 10px;
+}
+
+.message {
+  background: white;
+  padding: 18px 22px;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  color: #ff6fae;
+  max-width: 320px;
+  font-size: 15px;
+}
+
+.cat {
+  position: absolute;
+  font-size: 70px;
+  animation: bounce 3s infinite;
+}
+
+.cat1 { left: 15%; bottom: 20%; animation-delay: 0s; }
+.cat2 { left: 45%; bottom: 25%; animation-delay: 1s; }
+.cat3 { left: 75%; bottom: 20%; animation-delay: 2s; }
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-35px); }
+}
+
+.snow {
+  position: absolute;
+  color: white;
+  font-size: 16px;
+  animation: snow 6s linear infinite;
+}
+
+@keyframes snow {
+  from { top: -20px; opacity: 1; }
+  to { top: 100%; opacity: 0; }
+}
+
+button {
+  margin-top: 15px;
+  background: #ff7ab8;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 15px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎄 Happy New Year 🎆</h1>
+
+<div class="name">✨ Чамд зориуллаа ✨</div>
+
+<div class="message">
+  Шинэ он чинь <b>инээд, дулаан мөчөөр</b> дүүрэн байг ❄️  
+  Өдөр бүр жижигхэн аз жаргал, сайхан дурсамж нэмэгдэж байгаасай 🎁  
+  2026 он чиний хувьд <b>хамгийн гоё жил</b> байх болтугай 💖🐱
+</div>
+
+<button onclick="playMusic()">🎶 Дуу тоглуулах</button>
+
+<!-- STICKER STYLE CATS -->
+<div class="cat cat1">😺🎀</div>
+<div class="cat cat2">🐱❄️</div>
+<div class="cat cat3">😸🎄</div>
+
+<audio id="music">
+  <source src="https://www.bensound.com/bensound-music/bensound-littleidea.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playMusic() {
+  document.getElementById("music").play();
+}
+
+function createSnow() {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.innerText = "❄️";
+  snow.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(snow);
+  setTimeout(() => snow.remove(), 6000);
+}
+setInterval(createSnow, 300);
+</script>
+
+</body>
+</html>
